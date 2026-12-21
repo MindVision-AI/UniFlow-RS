@@ -1,40 +1,42 @@
-<h1 align="center">UniFlow-RS</h1>
+# UniFlow-RS: Unified Generative Prediction for Heterogeneous Remote-Sensing Tasks
 
-<h3 align="center">Unified Generative Prediction<br>for Heterogeneous Remote-Sensing Tasks</h3>
-
-<p align="center"><strong>ICLR 2027</strong> · Accepted in December 2026</p>
-
-<p align="center">
+<div align="center">
   <a href="https://openreview.net/profile?id=~Jianlong_He1">Jianlong He</a><sup>1</sup>,
   <a href="https://openreview.net/profile?id=~Liang_Liao3">Liang Liao</a><sup>2</sup>,
   <a href="https://openreview.net/profile?id=~Jing_Xiao6">Jing Xiao</a><sup>1</sup>,
   <a href="https://openreview.net/profile?id=~Chaofeng_Chen1">Chaofeng Chen</a><sup>1</sup>,
   <a href="https://openreview.net/profile?id=~Gui-Song_Xia3">Gui-Song Xia</a><sup>1</sup>
+</div>
+<div align="center">
+  <sup>1</sup> School of Artificial Intelligence, Wuhan University<br>
+  <sup>2</sup> Hangzhou Institute of Technology, Xidian University
+</div>
+
+<br/>
+
+<div align="center">
+  <a href="https://arxiv.org/abs/2611.14281"><img src="https://img.shields.io/badge/arXiv-Paper-red?logo=arxiv&amp;logoColor=red" alt="arXiv paper"></a>&ensp;
+  <a href="https://elaxegan.github.io/uniflow-rs/"><img src="https://img.shields.io/badge/Page-Project-blue" alt="Project page"></a>&ensp;
+  <a href="https://huggingface.co/elaxEgan/UniFlow-RS"><img src="https://img.shields.io/badge/Hugging%20Face-Model-yellow?logo=huggingface" alt="Hugging Face model"></a>
+</div>
+
+<br/>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://elaxegan.github.io/uniflow-rs/assets/demo-poster.webp">
+    <img src="assets/demo/uniflow_rs_demo.gif" width="100%" alt="UniFlow-RS task prompts, inputs, ground truth, and predictions across six remote sensing tasks">
+  </picture>
 </p>
 
 <p align="center">
-  <sup>1</sup>School of Artificial Intelligence, Wuhan University<br>
-  <sup>2</sup>Hangzhou Institute of Technology, Xidian University
+  <i>UniFlow-RS uses one generative model for six remote sensing tasks. A task prompt tells the model what to predict, from building footprints and surface heights to objects described in text.</i>
 </p>
 
-<p align="center">
-  <a href="https://arxiv.org/abs/2611.14281"><b>arXiv</b></a> ·
-  <a href="https://elaxegan.github.io/uniflow-rs/"><b>Project Page</b></a>
-</p>
+## News
 
-<p align="center">
-  <img src="assets/readme/uniflow_rs_overview.png" width="100%" alt="UniFlow-RS overview: a shared generative prediction process across heterogeneous remote sensing tasks.">
-</p>
-
-**UniFlow-RS** formulates heterogeneous remote sensing tasks as a shared
-generative prediction process. Binary masks, semantic maps, height fields,
-referring masks, and rotated-object targets are represented in a common
-structured visual space, predicted through one shared model, and recovered
-with task-dependent deterministic decoders.
-
-<p align="center">
-  <img src="assets/demo/uniflow_rs_demo.gif" width="100%" alt="UniFlow-RS prerecorded qualitative demo: task prompts, input images, ground truth, and saved predictions with synchronized detail zooms across six tasks.">
-</p>
+- **[December 2026]** 🎉 UniFlow-RS was accepted at **ICLR 2027**.
+- **[November 10, 2026]** 📄 The [UniFlow-RS preprint](https://arxiv.org/abs/2611.14281) was submitted to arXiv.
 
 ## Requirements
 
@@ -151,6 +153,18 @@ per-dataset JSON files, and task-specific `metrics.json` files.
 Visualization-enabled runs also save inputs, ground truth, probabilities,
 predictions, and comparison panels as applicable to each task.
 
+## Method
+
+<p align="center">
+  <img src="assets/readme/uniflow_rs_overview.png" width="100%" alt="UniFlow-RS overview: a shared generative prediction process across heterogeneous remote sensing tasks.">
+</p>
+
+**UniFlow-RS** formulates heterogeneous remote sensing tasks as a shared
+generative prediction process. Binary masks, semantic maps, height fields,
+referring masks, and rotated-object targets are represented in a common
+structured visual space, predicted through one shared model, and recovered
+with task-dependent deterministic decoders.
+
 ## Code structure
 
 Start with [`uniflow_rs/model.py`](uniflow_rs/model.py): `UniFlowRS` assembles
@@ -170,7 +184,17 @@ and metrics are coordinated by `uniflow_rs/evaluation/` and
 `uniflow_rs/task_runtime.py`. Training starts in `uniflow_rs/training/engine.py`;
 TMAS handles training-time timestep sampling in `uniflow_rs/training/tmas.py`.
 
-## Citation
+## License
+
+The source release is provided under [Apache-2.0](LICENSE). The official
+FLUX.2 implementation and pinned revision are documented in [NOTICE](NOTICE)
+and the [upstream notice](uniflow_rs/_compat/vendor/flux2/NOTICE.md).
+Model weights, Qwen assets, and datasets remain subject to their respective
+upstream terms; they are not redistributed in this source package.
+
+<a id="citation"></a>
+
+## BibTeX
 
 ```bibtex
 @inproceedings{he2027uniflowrs,
@@ -187,11 +211,3 @@ TMAS handles training-time timestep sampling in `uniflow_rs/training/tmas.py`.
   url={https://arxiv.org/abs/2611.14281}
 }
 ```
-
-## License
-
-The source release is provided under [Apache-2.0](LICENSE). The official
-FLUX.2 implementation and pinned revision are documented in [NOTICE](NOTICE)
-and the [upstream notice](uniflow_rs/_compat/vendor/flux2/NOTICE.md).
-Model weights, Qwen assets, and datasets remain subject to their respective
-upstream terms; they are not redistributed in this source package.
