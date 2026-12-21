@@ -2,6 +2,8 @@
 
 <h3 align="center">Unified Generative Prediction<br>for Heterogeneous Remote-Sensing Tasks</h3>
 
+<p align="center"><strong>ICLR 2027</strong> · Accepted in December 2026</p>
+
 <p align="center">
   <a href="https://openreview.net/profile?id=~Jianlong_He1">Jianlong He</a><sup>1</sup>,
   <a href="https://openreview.net/profile?id=~Liang_Liao3">Liang Liao</a><sup>2</sup>,
@@ -171,12 +173,14 @@ TMAS handles training-time timestep sampling in `uniflow_rs/training/tmas.py`.
 ## Citation
 
 ```bibtex
-@misc{he2026uniflowrs,
-  title={UniFlow-RS: Unified Generative Prediction for
+@inproceedings{he2027uniflowrs,
+  title={{UniFlow-RS}: Unified Generative Prediction for
          Heterogeneous Remote-Sensing Tasks},
   author={He, Jianlong and Liao, Liang and Xiao, Jing and
           Chen, Chaofeng and Xia, Gui-Song},
-  year={2026},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027},
+  note={Accepted},
   eprint={2611.14281},
   archivePrefix={arXiv},
   primaryClass={cs.CV},
